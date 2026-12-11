@@ -12,6 +12,30 @@
 
 ## Установка на Windows (Steam)
 
+### Быстро: команды в PowerShell
+
+Закрой Cuphead, открой **PowerShell** (Пуск → набери `PowerShell` → Enter) и вставь целиком:
+
+```powershell
+[Net.ServicePointManager]::SecurityProtocol = 'Tls12'
+$zip = "$env:TEMP\BossHPBar-Windows.zip"
+Invoke-WebRequest "https://github.com/vmaiorov-collab/cuphead-boss-hp-bar/releases/latest/download/BossHPBar-Windows.zip" -OutFile $zip -UseBasicParsing
+Expand-Archive $zip "$env:TEMP\BossHPBar" -Force
+powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\BossHPBar\BossHPBar-Windows\install.ps1"
+```
+
+Скрипт найдёт игру в Steam, скачает BepInEx 5 и поставит плагин. Дальше запускай Cuphead через Steam как обычно.
+
+Удалить мод:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\BossHPBar\BossHPBar-Windows\install.ps1" -Uninstall
+```
+
+(если папка `%TEMP%\BossHPBar` уже удалена, сначала снова выполни первые четыре строки установки).
+
+### Через архив
+
 1. Скачай `BossHPBar-Windows.zip` со страницы [Releases](../../releases) и распакуй целиком.
 2. Закрой Cuphead.
 3. Дважды кликни `install.bat`. Скрипт сам найдёт игру в Steam, скачает BepInEx 5 и положит плагин.
